@@ -45,5 +45,15 @@ langchain-chroma
 
 #wikipedia
 wikipedia
+
 #faiss 
 faiss-cpu
+
+#youtube-api
+youtube-transcript-api
+
+#duckduck search
+duckduckgo-search
+
+#tavily
+langchain-tavily
