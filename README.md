@@ -72,14 +72,46 @@ class Sequence(Runnable):
 - `RunnableLambda`: turns a Python function into a Runnable
 - `RunnablePassthrough`: forwards the input unchanged
 
-### Usage Example
+## 💡 Key Learnings
+
+### How OOP Saved LangChain from Complexity
+
+LangChain kept adding components, and then special chains to connect
+them, such as `LLMChain`, `SequentialChain` and `RetrievalQA`. The
+library grew large and harder to learn, because components did not
+share one way of being called, so they could not easily connect.
+
+Runnables solved this with OOP. A common abstract class sets the rule
+that each component must implement `invoke()`. Each one keeps its own
+internal logic, but all look the same from outside. Instead of a new
+chain class for every combination, the same building blocks can be
+joined in many ways.
+
+**What I understood:** OOP is more than writing classes. A well-designed
+shared interface keeps a growing system simple and connected.
+
+### One Interface Connects Everything
+
+The output of one step becomes the input of the next:
+
+```text
+Input (dict) → Prompt → Model → Parser → Output (string)
+```
 
 ```python
 chain = prompt | model | parser
 chain.invoke({"topic": "AI"})
 ```
 
-## 💡 Key Learnings
+### Why This Design Is Powerful
+
+- **Plug and play:** swap one model for another without rewriting the chain.
+- **Composable:** a chain is itself a Runnable, so it can sit inside a bigger chain.
+- **Consistent:** `invoke()`, `batch()` and `stream()` work on the whole chain.
+- **Extensible:** my own functions can join using `RunnableLambda`.
+
+This is the principle of **"program to an interface, not an
+implementation"** in action.
 
 ### LangChain Changes Fast
 
@@ -91,7 +123,3 @@ chain.invoke({"topic": "AI"})
 | `initialize_agent()` | `create_agent()` |
 
 **Takeaway:** check the current docs and pin package versions in `requirements.txt`.
-
-## 🙏 Acknowledgement
-
-Built while learning from the CampusX LangChain course.
